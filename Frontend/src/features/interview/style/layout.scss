@@ -1,0 +1,84 @@
+/* src/style/layout.scss */
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* If you have a global background color, put it here, 
+       otherwise remove this line so it uses your index.css body background */
+    background-color: var(--bg-primary, #0f172a); 
+}
+
+.global-sidebar {
+    width: 260px;
+    background-color: transparent; /* Blends with your app layout */
+    border-right: 1px solid rgba(150, 150, 150, 0.15); /* Very subtle border */
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+
+    .sidebar-brand {
+        margin-bottom: 2rem;
+        padding-left: 1rem;
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: inherit; /* Matches your global text color */
+            margin: 0;
+        }
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.6); /* Assuming a dark theme - use rgba(0,0,0,0.6) for light */
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: transparent;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        text-align: left;
+
+        &:hover {
+            background-color: rgba(99, 102, 241, 0.15); /* Highlight only on hover */
+            color: #ffffff;
+        }
+
+        &.active {
+            background-color: transparent; /* CRITICAL FIX: Removed permanent background */
+            color: #eeeef2; /* Accent color matching your UI */
+            
+            &:hover {
+                color: #ffffff; /* Make text white when hovering over active link */
+            }
+        }
+
+        &.disabled-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+            &:hover {
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+.app-main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    position: relative;
+}
