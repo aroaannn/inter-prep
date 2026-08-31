@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require("@google/genai");
 const { z } = require("zod");
-const puppeteer = require("puppeteer");
+
 
 // Initialize Gemini Client
 const ai = new GoogleGenAI({
@@ -178,6 +178,7 @@ Return ONLY a JSON object that strictly matches the provided schema.
  * Utility function to convert an HTML string into a PDF buffer.
  */
 async function generatePdfFromHtml(htmlContent) {
+    const puppeteer = (await import('puppeteer')).default;
     const browser = await puppeteer.launch();
     const page = await browser.newPage();
     await page.setContent(htmlContent, { waitUntil: "networkidle0" });
