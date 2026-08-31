@@ -397,7 +397,7 @@ Then open a pull request.
 
 **Aroan Victor**
 
-GitHub: https://github.com/aroaannn
+
 
 ---
 
