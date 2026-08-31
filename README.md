@@ -1,4 +1,4 @@
-# InterPrep
+# Inter-Prep
 
 <p align="center"><strong>AI-powered interview preparation tailored to your resume and target job.</strong></p>
 
